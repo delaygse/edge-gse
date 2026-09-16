@@ -55,7 +55,7 @@
 
     <section id="overview" class="section-block section-tint">
       <div class="content-shell narrow-shell">
-        <div class="section-heading"><h2>Abstract</h2></div>
+        <div class="section-heading centered-heading"><h2>Abstract</h2></div>
         <div class="abstract-copy">
           <p>Codec-based streaming speech enhancement predicts residual vector quantization tokens along two axes: time and codebook. Temporal autoregression can propagate semantic errors across frames under limited look-ahead, whereas fully non-autoregressive (NAR) decoding avoids generated-token feedback but omits explicit coarse-to-fine codebook dependencies. To address this trade-off, we propose FactorGSE, a low-latency streaming generative speech enhancement framework based on selective autoregression. Specifically, temporal non-autoregressive (time-NAR) prediction estimates semantically distilled first-codebook tokens from bounded degraded-speech context without generated-token feedback. Codebook-wise autoregressive (codebook-AR) decoding then generates residual tokens sequentially within each frame without additional input look-ahead. Cross-frame residual-token history further conditions this decoding. Experiments on the English and Chinese subsets of the URGENT 2025 test set show that FactorGSE outperforms all evaluated streaming baselines in DNSMOS, average WER/CER, and speaker similarity. In addition, the compact variant requires 32.65 GMAC/s and achieves a measured real-time factor of 0.657 on an edge processor with a 186.7-ms input-context budget. Audio samples and a real-time demonstration are available <a href="https://delaygse.github.io/factorgse/">online</a>.</p>
         </div>
