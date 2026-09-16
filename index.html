@@ -9,19 +9,19 @@
   <meta property="og:title" content="FactorGSE: Selective Autoregression for Low-Latency Streaming Generative Speech Enhancement">
   <meta property="og:description" content="Selective autoregression for streaming speech enhancement, with bilingual audio comparisons and an original/enhanced real-time video demo.">
   <meta property="og:url" content="https://delaygse.github.io/factorgse/">
-  <meta property="og:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260910-framework">
+  <meta property="og:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260916-paper">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FactorGSE: Selective Autoregression for Low-Latency Streaming Generative Speech Enhancement">
   <meta name="twitter:description" content="Selective autoregression for streaming speech enhancement, with bilingual audio comparisons and an original/enhanced real-time video demo.">
-  <meta name="twitter:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260910-framework">
+  <meta name="twitter:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260916-paper">
   <link rel="canonical" href="https://delaygse.github.io/factorgse/">
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20260911-cmgan">
+  <link rel="stylesheet" href="static/css/index.css?v=20260916-paper">
   <title>FactorGSE: Selective Autoregression for Low-Latency Streaming Generative Speech Enhancement</title>
 </head>
 <body>
@@ -57,7 +57,7 @@
       <div class="content-shell narrow-shell">
         <div class="section-heading"><h2>Abstract</h2></div>
         <div class="abstract-copy">
-          <p>Autoregression need not be an all-or-nothing choice for codec-based streaming speech enhancement. Temporal feedback can propagate semantic errors, especially with limited look-ahead, whereas fully non-autoregressive (NAR) decoding omits explicit coarse-to-fine dependencies among residual vector quantization tokens. We introduce FactorGSE, which combines time-non-autoregressive (time-NAR) prediction of semantically distilled first-codebook tokens from bounded degraded speech without generated-token feedback, intra-frame depth-autoregressive (depth-AR) residual decoding, and residual-token recurrence for cross-frame acoustic context only in residual decoding. On 400 bilingual URGENT 2025 utterances, an aligned ablation shows 45.0% lower average WER/CER without temporal feedback, while a double-blind listening test favors depth-AR over fully NAR. FactorGSE outperforms all evaluated streaming baselines in DNSMOS, average WER/CER, and speaker similarity. The compact variant runs in real time on MediaTek MT8678 with 206.01-ms first-packet latency. Audio samples and a real-time demo: <a href="https://delaygse.github.io/factorgse/">https://delaygse.github.io/factorgse/</a>.</p>
+          <p>Codec-based streaming speech enhancement predicts residual vector quantization tokens along two axes: time and codebook. Temporal autoregression can propagate semantic errors across frames under limited look-ahead, whereas fully non-autoregressive (NAR) decoding avoids generated-token feedback but omits explicit coarse-to-fine codebook dependencies. To address this trade-off, we propose FactorGSE, a low-latency streaming generative speech enhancement framework based on selective autoregression. Specifically, temporal non-autoregressive (time-NAR) prediction estimates semantically distilled first-codebook tokens from bounded degraded-speech context without generated-token feedback. Codebook-wise autoregressive (codebook-AR) decoding then generates residual tokens sequentially within each frame without additional input look-ahead. Cross-frame residual-token history further conditions this decoding. Experiments on the English and Chinese subsets of the URGENT 2025 test set show that FactorGSE outperforms all evaluated streaming baselines in DNSMOS, average WER/CER, and speaker similarity. In addition, the compact variant requires 32.65 GMAC/s and achieves a measured real-time factor of 0.657 on an edge processor with a 186.7-ms input-context budget. Audio samples and a real-time demonstration are available <a href="https://delaygse.github.io/factorgse/">online</a>.</p>
         </div>
       </div>
     </section>
@@ -69,9 +69,9 @@
         </div>
         <figure class="framework-figure">
           <div class="figure-frame">
-            <a href="static/pdfs/edge_gse_framework.pdf?v=20260910-framework" target="_blank" rel="noopener" aria-label="Open the full-resolution FactorGSE framework PDF"><img src="static/images/factorgse_framework.png?v=20260910-framework" width="3000" height="1062" decoding="async" alt="FactorGSE framework: frozen w2v-BERT 2.0 supervises the first codebook during codec pretraining; the streaming generator predicts semantic tokens with time-NAR, residual tokens with intra-frame depth-AR, and supplies GRU history only to residual decoding. Circles denote predicted tokens."></a>
+            <a href="static/pdfs/edge_gse_framework.pdf?v=20260916-paper" target="_blank" rel="noopener" aria-label="Open the full-resolution FactorGSE framework PDF"><img src="static/images/factorgse_framework.png?v=20260916-paper" width="3000" height="1062" decoding="async" alt="FactorGSE framework: frozen w2v-BERT 2.0 supervises the first codebook during codec pretraining; the streaming generator predicts semantic tokens with time-NAR, residual tokens with intra-frame codebook-AR, and supplies GRU history only to residual decoding. Circles denote predicted tokens."></a>
           </div>
-          <figcaption><strong>Figure 1.</strong> Overview of FactorGSE. <strong>Top (codec pretraining only):</strong> frozen w2v-BERT 2.0 supervises CB<sub>1</sub> representations. <strong>Bottom (streaming factorized generator):</strong> circles denote predicted tokens. Time-NAR predicts the CB<sub>1</sub> token from bounded noisy-speech context without generated-token feedback; depth-AR generates residual tokens sequentially within each frame. The GRU state h<sub>n−1</sub> supplies gated, normalized context c<sub>n</sub> only to residual decoding; current residual tokens update h<sub>n</sub>.</figcaption>
+          <figcaption><strong>Figure 1.</strong> Overview of FactorGSE. <strong>Top (codec pretraining only):</strong> frozen w2v-BERT 2.0 supervises CB<sub>1</sub> representations. <strong>Bottom (streaming generator):</strong> circles denote predicted tokens. Time-NAR predicts the CB<sub>1</sub> token from bounded noisy-speech context without generated-token feedback; codebook-AR generates residual tokens sequentially within each frame. The GRU state h<sub>n−1</sub> summarizes past residual tokens and conditions only residual decoding. Current residual tokens update it to h<sub>n</sub> for use in the next frame.</figcaption>
         </figure>
       </div>
     </section>
@@ -80,45 +80,14 @@
       <div class="content-shell">
         <div class="section-heading centered-heading">
           <h2>DNSMOS–recognition trade-off</h2>
-          <p>URGENT 2025 · 400 utterances (300 English, 100 Chinese).</p>
+          <p>URGENT 2025 Non-blind test set · Complete English and Chinese subsets.</p>
         </div>
         <figure class="results-figure">
           <div class="results-chart-scroll" tabindex="0" aria-label="Scrollable results chart">
-            <img src="static/images/results_tradeoff_web.svg?v=20260911-cmgan" width="1180" height="600" loading="lazy" decoding="async" alt="Single-panel DNSMOS–recognition trade-off from paper Figure 2: seven baseline systems including offline CMGAN, four connected FactorGSE input-context configurations, and a star for the separate 186.7-ms primary run; upper right is better">
+            <img src="static/images/results_tradeoff_web.svg?v=20260916-paper" width="1180" height="600" loading="lazy" decoding="async" alt="Single-panel DNSMOS–recognition trade-off from paper Tables 1 and 3: seven baseline systems including offline CMGAN, four connected FactorGSE input-context configurations, and a star for the 186.7-ms default configuration; upper right is better">
           </div>
-          <figcaption><strong>Figure 2.</strong> DNSMOS–recognition trade-off on URGENT 2025 (upper right is better), adapted from the paper for the web. Recognition score is 100 − Avg. WER/CER (%), not token accuracy; Avg. WER/CER is the unweighted mean of English WER and Chinese CER. Blue labels denote input context in milliseconds. Connected points show four separately trained 300,000-step configurations; the star is the separate 186.7-ms primary run. Noisy input is omitted; † denotes inherited quality scores.</figcaption>
+          <figcaption><strong>Figure 2.</strong> DNSMOS–recognition trade-off on URGENT 2025 (upper right is better), visualizing the results in paper Tables 1 and 3. Recognition score is 100 − Avg. WER/CER (%), not token accuracy; Avg. WER/CER is the unweighted mean of English WER and Chinese CER. Blue labels denote input context in milliseconds. The five FactorGSE configurations were trained independently for 300,000 steps. The star marks the 186.7-ms default configuration; the line connects the other four input-context settings. Noisy input is omitted; † denotes inherited quality scores.</figcaption>
         </figure>
-        <div class="benchmark-results">
-          <div class="benchmark-scroll" role="region" tabindex="0" aria-labelledby="benchmark-caption" aria-describedby="benchmark-notes">
-            <table class="benchmark-table">
-              <caption id="benchmark-caption">Enhancement results on URGENT 2025</caption>
-              <thead>
-                <tr><th scope="col">Method</th><th scope="col">DNSMOS ↑</th><th scope="col">Avg. WER/CER<br>(%) ↓</th><th scope="col">SIM ↑</th><th scope="col">Params<br>(M)</th><th scope="col">MACs<br>(G/s)</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Clean</th><td>3.67</td><td>4.55</td><td>1.00</td><td>—</td><td>—</td></tr>
-                <tr><th scope="row">Clean codec reconstruction</th><td>3.67</td><td>4.90</td><td>0.90</td><td>—</td><td>—</td></tr>
-                <tr><th scope="row">Noisy input</th><td>2.74</td><td>15.55</td><td>0.70</td><td>—</td><td>—</td></tr>
-              </tbody>
-              <tbody>
-                <tr class="benchmark-group"><th colspan="6" scope="rowgroup">Offline enhancement</th></tr>
-                <tr><th scope="row">UniSE</th><td>3.85</td><td>33.25</td><td>0.66</td><td>253.98</td><td>42.78</td></tr>
-                <tr><th scope="row">DelayGSE†</th><td>3.77</td><td>16.95</td><td>0.63</td><td>1286.32</td><td>259.05</td></tr>
-                <tr><th scope="row">Bridge</th><td>3.37</td><td>33.20</td><td>0.59</td><td>2.16</td><td>182.71</td></tr>
-                <tr><th scope="row">CMGAN</th><td>3.22</td><td>34.90</td><td>0.69</td><td>1.83</td><td>34.61</td></tr>
-              </tbody>
-              <tbody>
-                <tr class="benchmark-group"><th colspan="6" scope="rowgroup">Streaming enhancement</th></tr>
-                <tr><th scope="row">Stream.FM</th><td>3.24</td><td>43.60</td><td>0.66</td><td>52.51</td><td>705.22</td></tr>
-                <tr><th scope="row">FastEnhancer-L</th><td>3.23</td><td>33.90</td><td>0.66</td><td>1.14</td><td>32.38</td></tr>
-                <tr><th scope="row">DeepFilterNet3</th><td>3.32</td><td>28.40</td><td>0.70</td><td>2.14</td><td>0.33</td></tr>
-                <tr class="benchmark-ours"><th scope="row">FactorGSE</th><td><span class="second-best">3.62</span></td><td><strong>25.45</strong></td><td><span class="second-best">0.71</span></td><td>578.45</td><td>68.89</td></tr>
-                <tr class="benchmark-ours"><th scope="row">FactorGSE (Small)</th><td><strong>3.63</strong></td><td><span class="second-best">25.75</span></td><td><strong>0.73</strong></td><td>255.29</td><td>32.65</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p id="benchmark-notes" class="benchmark-notes">Source: paper Table 1; fixed-checkpoint scores on 400 utterances (300 English, 100 Chinese). <strong>Bold</strong> and <span class="second-best">underline</span> mark the best and second-best streaming scores. † denotes inherited quality scores. Both FactorGSE configurations use 186.7-ms input context; external systems retain their native configurations. MACs are per audio second, profiled on 10-s, 24-kHz inputs at batch size one; FactorGSE includes codec synthesis.</p>
-        </div>
       </div>
     </section>
 
@@ -126,7 +95,8 @@
       <div class="content-shell demo-layout">
         <div class="demo-copy">
           <h2 id="realtime-demo-heading">Real-time streaming demo</h2>
-          <p>The demo runs on an NPU-equipped edge device in a large meeting room (6 m long &times; 10 m wide) via a Zoom meeting. All Zoom audio processing, including noise suppression, is disabled; noise reduction and dereverberation come solely from FactorGSE.</p>
+          <p>The demo runs the C++ implementation of <strong>FactorGSE (Small)</strong> on an NPU-equipped edge device powered by the <strong>MediaTek MT8678</strong> processor, in a large meeting room (6 m long &times; 10 m wide) via a Zoom meeting. All Zoom audio processing, including noise suppression, is disabled; noise reduction and dereverberation come solely from FactorGSE.</p>
+          <p>With a 186.7-ms input-context budget, FactorGSE (Small) requires 32.65 GMAC/s and achieves a measured mean real-time factor (RTF) of <strong>0.657</strong> and mean first-packet latency of <strong>204.51 ms</strong>. The 95th-percentile steady-state processing time is 24.07 ms per frame, below the 26.67-ms frame duration.</p>
           <p>English and Chinese scenarios are tested at speaker-to-microphone distances of 3, 6, and 10 m. Two participants appear on camera: one reads a fixed text from a script displayed on a phone while the other generates random noise.</p>
         </div>
         <figure class="demo-video">
@@ -155,7 +125,7 @@
       <div class="content-shell">
         <div class="section-heading centered-heading">
           <h2>Audio demos</h2>
-          <p>English and Chinese samples from URGENT 2025. Scores above are aggregate results over 400 utterances, not scores for these individual clips.</p>
+          <p>English and Chinese samples from the URGENT 2025 Non-blind test set. All reported metrics are aggregate results over the complete English and Chinese subsets, rather than scores for these individual clips.</p>
         </div>
         <div class="urgent-transcripts" aria-label="URGENT 2025 transcripts">
           <p id="urgent-transcript-en"><strong>URGENT 2025 (English):</strong> <span lang="en">“That wall in the living room is white. There is one more piece of bread in the pantry. The store closes at 8pm tonight.”</span> <span class="transcript-source">Source: nonblind_test · fileid_5</span></p>
@@ -173,7 +143,7 @@
         <section class="experiment-group" aria-labelledby="factorization-heading">
           <div class="experiment-heading">
             <div><h3 id="factorization-heading">Ablation of selective autoregression</h3></div>
-            <p>All five variants use 186.7-ms input context. Both all-codebook time-AR controls use parallel output heads. The frame-aligned sequence removes temporal feedback, adds intra-frame depth-AR, then adds residual history.</p>
+            <p>The five variants below follow paper Table 2 and use 186.7-ms input context. All-codebook time-AR uses delayed or frame-aligned targets; All-codebook time-NAR predicts all codebooks in parallel without temporal token feedback. Time-NAR + codebook-AR adds sequential residual decoding within each frame. FactorGSE (+ residual GRU) further adds cross-frame residual history only to residual decoding.</p>
           </div>
           <div id="factorization-table" class="audio-comparison" aria-live="polite"></div>
         </section>
@@ -181,7 +151,7 @@
         <section class="experiment-group" aria-labelledby="latency-heading">
           <div class="experiment-heading">
             <div><h3 id="latency-heading">Effect of input-context budget</h3></div>
-            <p>Four separately trained FactorGSE configurations, followed by the 186.7-ms primary run. Input context excludes processing and audio I/O; it is not measured end-to-end latency.</p>
+            <p>Five full-size FactorGSE configurations, trained independently for 300,000 steps and ordered by input-context budget as in paper Table 3. The 186.7-ms setting is the default configuration. Input context excludes processing and audio I/O; it is not measured end-to-end latency.</p>
           </div>
           <div id="context-table" class="audio-comparison" aria-live="polite"></div>
         </section>
@@ -196,6 +166,6 @@
       <p>Page structure adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.</p>
     </div>
   </footer>
-  <script src="static/js/factorgse-page.js?v=20260911-cmgan" defer></script>
+  <script src="static/js/factorgse-page.js?v=20260916-paper" defer></script>
 </body>
 </html>

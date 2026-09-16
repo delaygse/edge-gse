@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Render the paper's Fig. 2 as a wider, single-panel website SVG.
+"""Visualize the paper's Tables 1 and 3 in a single-panel website SVG.
 
 Chart contract
 --------------
 Question: how do DNSMOS and bilingual recognition compare across the paper's
 systems and separately trained input-context configurations?
 Family: relationship / labelled scatter with one four-point context path.
-Grain: 12 fixed-checkpoint aggregate observations from URGENT 2025 (400
-utterances: 300 English, 100 Chinese). All 12 points are intentionally labelled.
-The four sweep models are connected; the separate 186.7-ms primary run is not.
-Axes: x = 100 - Avg. WER/CER (%), y = DNSMOS; same limits as the paper's Fig. 2.
+Grain: 12 fixed-checkpoint aggregate observations over the complete English
+and Chinese subsets of the URGENT 2025 Non-blind test set. All points are labelled.
+The four sweep models are connected; the 186.7-ms default configuration is not.
+Axes: x = 100 - Avg. WER/CER (%), y = DNSMOS; fixed display limits.
 Surface: static SVG in the existing academic GitHub Pages results section,
 1180 x 600, displayed in a centered 900-pixel card, with an 800-pixel
 scrollable chart on mobile to retain legibility.
@@ -190,7 +190,7 @@ def main() -> None:
     output = SITE_ROOT / "static/images/results_tradeoff_web.svg"
     fig.savefig(output, format="svg", dpi=DPI, metadata={
         "Title": "DNSMOS–recognition trade-off on URGENT 2025",
-        "Description": "Single-panel adaptation of the paper's Fig. 2. Recognition score is 100 minus Avg. WER/CER (%), not token accuracy. The blue curve connects four separately trained context configurations; the star is the separate 186.7-ms primary run.",
+        "Description": "Single-panel visualization of paper Tables 1 and 3. Recognition score is 100 minus Avg. WER/CER (%), not token accuracy. The blue curve connects four separately trained context configurations; the star is the 186.7-ms default configuration.",
         "Creator": "FactorGSE", "Date": None,
     })
     ET.register_namespace("", SVG_NS)
@@ -203,11 +203,11 @@ def main() -> None:
     # Matplotlib's vector viewBox is in points; width/height retain the same ratio.
     root.find(f"{{{SVG_NS}}}title").set("id", "chart-title")
     desc = ET.SubElement(root, f"{{{SVG_NS}}}desc", {"id": "chart-desc"})
-    desc.text = "DNSMOS versus recognition score for seven baseline systems, including offline CMGAN, four FactorGSE context-sweep models and one independent primary model. Both axes improve toward the upper right."
+    desc.text = "DNSMOS versus recognition score for seven baseline systems, including offline CMGAN, four FactorGSE context-sweep models and the default 186.7-ms model. Both axes improve toward the upper right."
     metadata = ET.SubElement(root, f"{{{SVG_NS}}}metadata", {"id": "figure-data"})
     metadata.text = json.dumps({
         "source": ["edge_gse_paper/main.tex", "edge_gse_paper/figures/plot_dns_avgwer_tradeoff.py"],
-        "evaluation": "URGENT 2025 Non-blind test set: 400 utterances (300 English, 100 Chinese)",
+        "evaluation": "URGENT 2025 Non-blind test set: complete English and Chinese subsets",
         "metric": "Avg. WER/CER (%) = unweighted mean of English WER (%) and Chinese CER (%)",
         "x": "Recognition score (%) = 100 - Avg. WER/CER (%)", "y": "DNSMOS",
         "connected_contexts_ms": [p.context_ms for p in SWEEP],

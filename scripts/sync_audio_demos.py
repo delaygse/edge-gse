@@ -36,11 +36,12 @@ BASELINE_FILES = {
     "factorgse-small-186p7ms.wav": "urgent_{lang}_edge-gse-186.7ms_small.wav",
 }
 
+# Historical source filenames are retained; public assets use the paper's codebook-AR terminology.
 FACTORIZATION_FILES = {
     "time-ar-delayed-grid.wav": "urgent_{lang}_edge-ges-Time-AR + delayed-grid.wav",
     "time-ar-parallel.wav": "urgent_{lang}_edge-gse-Time-AR + parallel residuals.wav",
     "time-nar-parallel.wav": "urgent_{lang}_edge-ges-Time-NAR + parallel residuals.wav",
-    "time-nar-depth-ar.wav": "urgent_{lang}_edge-ges-Time-NAR + depth-AR.wav",
+    "time-nar-codebook-ar.wav": "urgent_{lang}_edge-ges-Time-NAR + depth-AR.wav",
 }
 
 CONTEXT_FILES = {

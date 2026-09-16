@@ -367,6 +367,10 @@ table.benchmark-table th:first-child {
   color: #cbd5e1;
 }
 
+.demo-copy strong {
+  color: white;
+}
+
 .demo-video {
   min-width: 0;
   margin: 0;

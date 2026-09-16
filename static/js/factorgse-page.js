@@ -59,17 +59,17 @@
     },
     {
       key: "time-nar-parallel",
-      label: "Fully NAR",
+      label: "All-codebook time-NAR",
       tag: "Parallel codebooks",
       meta: "DNSMOS 3.58 · Avg. WER/CER 26.60% · SIM 0.68",
       file: "time-nar-parallel.wav"
     },
     {
-      key: "time-nar-depth-ar",
-      label: "Time-NAR + depth-AR",
-      tag: "Depth-AR",
+      key: "time-nar-codebook-ar",
+      label: "Time-NAR + codebook-AR",
+      tag: "Codebook-AR",
       meta: "DNSMOS 3.57 · Avg. WER/CER 26.05% · SIM 0.70",
-      file: "time-nar-depth-ar.wav"
+      file: "time-nar-codebook-ar.wav"
     },
     {
       key: "factorgse-residual-gru",
@@ -86,37 +86,37 @@
       key: "nla-0",
       label: "26.67-ms input context",
       tag: "Sweep · N_LA = 0",
-      meta: "DNSMOS 3.54 · Avg. WER/CER 29.85%",
+      meta: "DNSMOS 3.54 · Avg. WER/CER 29.85% · SIM 0.713",
       file: "26p7ms.wav"
     },
     {
       key: "nla-2",
       label: "80-ms input context",
       tag: "Sweep · N_LA = 2",
-      meta: "DNSMOS 3.58 · Avg. WER/CER 28.00%",
+      meta: "DNSMOS 3.58 · Avg. WER/CER 28.00% · SIM 0.716",
       file: "80ms.wav"
     },
     {
       key: "nla-5",
       label: "160-ms input context",
       tag: "Sweep · N_LA = 5",
-      meta: "DNSMOS 3.61 · Avg. WER/CER 26.85%",
+      meta: "DNSMOS 3.61 · Avg. WER/CER 26.85% · SIM 0.715",
       file: "160ms.wav"
+    },
+    {
+      key: "nla-6-primary",
+      label: "186.7-ms input context",
+      tag: "Default · N_LA = 6",
+      meta: "DNSMOS 3.62 · Avg. WER/CER 25.45% · SIM 0.708",
+      sharedFile: "factorgse-186p7ms.wav",
+      highlight: true
     },
     {
       key: "nla-8",
       label: "240-ms input context",
       tag: "Sweep · N_LA = 8",
-      meta: "DNSMOS 3.62 · Avg. WER/CER 23.30%",
+      meta: "DNSMOS 3.62 · Avg. WER/CER 23.30% · SIM 0.711",
       file: "240ms.wav"
-    },
-    {
-      key: "nla-6-primary",
-      label: "186.7-ms input context",
-      tag: "Primary · separate run",
-      meta: "DNSMOS 3.62 · Avg. WER/CER 25.45% · SIM 0.71",
-      sharedFile: "factorgse-186p7ms.wav",
-      highlight: true
     }
   ];
 
