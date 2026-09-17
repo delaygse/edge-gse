@@ -9,12 +9,12 @@
   <meta property="og:title" content="FactorGSE: Selective Autoregression for Low-Latency Streaming Generative Speech Enhancement">
   <meta property="og:description" content="Selective autoregression for streaming speech enhancement, with bilingual audio comparisons and an original/enhanced real-time video demo.">
   <meta property="og:url" content="https://delaygse.github.io/factorgse/">
-  <meta property="og:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260916-paper">
+  <meta property="og:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260917-framework">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FactorGSE: Selective Autoregression for Low-Latency Streaming Generative Speech Enhancement">
   <meta name="twitter:description" content="Selective autoregression for streaming speech enhancement, with bilingual audio comparisons and an original/enhanced real-time video demo.">
-  <meta name="twitter:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260916-paper">
+  <meta name="twitter:image" content="https://delaygse.github.io/factorgse/static/images/factorgse_framework.png?v=20260917-framework">
   <link rel="canonical" href="https://delaygse.github.io/factorgse/">
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@
         </div>
         <figure class="framework-figure">
           <div class="figure-frame">
-            <a href="static/pdfs/edge_gse_framework.pdf?v=20260916-paper" target="_blank" rel="noopener" aria-label="Open the full-resolution FactorGSE framework PDF"><img src="static/images/factorgse_framework.png?v=20260916-paper" width="3000" height="1062" decoding="async" alt="FactorGSE framework: frozen w2v-BERT 2.0 supervises the first codebook during codec pretraining; the streaming generator predicts semantic tokens with time-NAR, residual tokens with intra-frame codebook-AR, and supplies GRU history only to residual decoding. Circles denote predicted tokens."></a>
+            <a href="static/pdfs/edge_gse_framework.pdf?v=20260917-framework" target="_blank" rel="noopener" aria-label="Open the full-resolution FactorGSE framework PDF"><img src="static/images/factorgse_framework.png?v=20260917-framework" width="3000" height="1062" decoding="async" alt="FactorGSE framework: frozen w2v-BERT 2.0 supervises the first codebook during codec pretraining; the streaming generator predicts semantic tokens with time-NAR, residual tokens with intra-frame codebook-AR, and supplies GRU history only to residual decoding. Circles denote predicted tokens."></a>
           </div>
           <figcaption><strong>Figure 1.</strong> Overview of FactorGSE. <strong>Top (codec pretraining only):</strong> frozen w2v-BERT 2.0 supervises CB<sub>1</sub> representations. <strong>Bottom (streaming generator):</strong> circles denote predicted tokens. Time-NAR predicts the CB<sub>1</sub> token from bounded noisy-speech context without generated-token feedback; codebook-AR generates residual tokens sequentially within each frame. The GRU state h<sub>n−1</sub> summarizes past residual tokens and conditions only residual decoding. Current residual tokens update it to h<sub>n</sub> for use in the next frame.</figcaption>
         </figure>
@@ -150,7 +150,7 @@
 
         <section class="experiment-group" aria-labelledby="latency-heading">
           <div class="experiment-heading">
-            <div><h3 id="latency-heading">Effect of input-context budget</h3></div>
+            <div><h3 id="latency-heading">Analysis of input-context budget</h3></div>
             <p>Five full-size FactorGSE configurations, trained independently for 300,000 steps and ordered by input-context budget as in paper Table 3. The 186.7-ms setting is the default configuration. Input context excludes processing and audio I/O; it is not measured end-to-end latency.</p>
           </div>
           <div id="context-table" class="audio-comparison" aria-live="polite"></div>
