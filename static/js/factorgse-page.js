@@ -73,7 +73,7 @@
     },
     {
       key: "factorgse-residual-gru",
-      label: "FactorGSE (+ residual GRU)",
+      label: "FactorGSE (+ residual history)",
       tag: "Full model",
       meta: "DNSMOS 3.62 · Avg. WER/CER 25.45% · SIM 0.71",
       sharedFile: "factorgse-186p7ms.wav",

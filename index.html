@@ -143,7 +143,7 @@
         <section class="experiment-group" aria-labelledby="factorization-heading">
           <div class="experiment-heading">
             <div><h3 id="factorization-heading">Ablation of selective autoregression</h3></div>
-            <p>The five variants below follow paper Table 2 and use 186.7-ms input context. All-codebook time-AR uses delayed or frame-aligned targets; All-codebook time-NAR predicts all codebooks in parallel without temporal token feedback. Time-NAR + codebook-AR adds sequential residual decoding within each frame. FactorGSE (+ residual GRU) further adds cross-frame residual history only to residual decoding.</p>
+            <p>The five variants below follow paper Table 2 and use 186.7-ms input context. All-codebook time-AR uses delayed or frame-aligned targets; All-codebook time-NAR predicts all codebooks in parallel without temporal token feedback. Time-NAR + codebook-AR adds sequential residual decoding within each frame. FactorGSE (+ residual history) adds a residual history module that conditions residual decoding on past residual tokens while keeping first-codebook prediction free of generated-token feedback.</p>
           </div>
           <div id="factorization-table" class="audio-comparison" aria-live="polite"></div>
         </section>
@@ -166,6 +166,6 @@
       <p>Page structure adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.</p>
     </div>
   </footer>
-  <script src="static/js/factorgse-page.js?v=20260916-paper" defer></script>
+  <script src="static/js/factorgse-page.js?v=20260917-residual-history" defer></script>
 </body>
 </html>
